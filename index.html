@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffb6c1, #ff4d6d);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Center box */
+.container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 5;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3rem;
+  color: white;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+  margin-bottom: 40px;
+}
+
+/* Buttons */
+.buttons {
+  position: relative;
+}
+
+button {
+  padding: 16px 38px;
+  font-size: 1.4rem;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  color: white;
+  box-shadow: 0 0 30px rgba(255,105,135,0.9);
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  position: absolute;
+  left: 180px;
+  background: white;
+  color: #ff4d6d;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(110vh) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Celebration screen */
+#celebration {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #ffe0ec, #ff7aa2);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  text-align: center;
+}
+
+#celebration h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 4rem;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.flowers {
+  font-size: 3rem;
+  margin: 20px;
+}
+
+.name {
+  margin-top: 25px;
+  font-size: 3rem;
+  letter-spacing: 15px;
+  text-shadow: 0 0 20px #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 💔</button>
+  </div>
+</div>
+
+<div id="celebration">
+  <h2>YAYYYY 💕</h2>
+  <div class="flowers">🌸🌹🌷🌺💐</div>
+  <h1>I choose you ❤️</h1>
+  <div class="name">💖 R U B A B 💖</div>
+</div>
+
+<!-- AUDIO FILES -->
+<audio id="yesMusic">
+  <source src="yes.mp3" type="audio/mp3">
+</audio>
+
+<audio id="noSound">
+  <source src="hover.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const celebration = document.getElementById("celebration");
+const yesMusic = document.getElementById("yesMusic");
+const noSound = document.getElementById("noSound");
+
+/* NO button runaway */
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noSound.currentTime = 0;
+  noSound.play();
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+  document.querySelector(".container").style.display = "none";
+  celebration.style.display = "flex";
+  yesMusic.play();
+  heartBurst();
+});
+
+/* Floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "💖" : "💕";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 25 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 300);
+
+/* Heart explosion */
+function heartBurst() {
+  for (let i = 0; i < 60; i++) {
+    setTimeout(createHeart, i * 80);
+  }
+}
+</script>
+
+</body>
+</html>
